@@ -3,7 +3,7 @@ import { Button, Card } from "react-bootstrap"
 const BeerItem = ({ beer }) => {
     let dollar = 1500;
   return (
-    <Card>
+    <Card className="my-2">
       <Card.Body className="d-flex flex-column">
         <Card.Title>{beer.beerName}</Card.Title>
         <Card.Text>
