@@ -1,21 +1,19 @@
-import { Container, Row, Col } from "react-bootstrap"
+import Section from "./Section"
 import { games } from "../games"
-import VideoGameItem from "./VideoGameItem"
 
 const VideoGames = () => {
+    const freeGames = games.filter((item) => item.price === 0);
+    const newGames = games.toSorted((a, b) => b.releaseYear - a.releaseYear);
+    const popularGames = games.toSorted((a, b) => b.downloads - a.downloads);
+    const bestRanked = games.toSorted((a, b) => b.rating - a.rating);
+    const switchGames = games.filter((item) => item.platforms.find((p) => p.toLowerCase() === "switch"));
     return (
         <>
-            <h2>Todos los juegos</h2>
-            <Container>
-                <Row>
-                    {games
-                        .map((item) => (
-                            <Col key={item.id} className="col-12 col-md-6 col-lg-2">
-                                <VideoGameItem game={item} />
-                            </Col>
-                        ))}
-                </Row>
-            </Container>
+            <Section title="Juegos gratis" games={freeGames} />
+            <Section title="Juegos mas nuevos" games={newGames} />
+            <Section title="Mas populares" games={popularGames} />
+            <Section title="Mejores puntuados" games={bestRanked} />
+            <Section title="Para switch" games={switchGames} />
         </>
     )
 }

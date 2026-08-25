@@ -1,6 +1,5 @@
 import { Card, Badge } from "react-bootstrap";
 
-
 const VideoGameItem = ({ game }) => {
     return (
         <Card className="my-1">
@@ -14,6 +13,10 @@ const VideoGameItem = ({ game }) => {
 
             <Card.Body>
                 <p className="text-secondary small mb-1">{game.genre}</p>
+                <p>{game.releaseYear}</p>
+                {game.platforms.map((p) => (
+                    <p>{p}</p>
+                ))}
                 <Card.Title className="fs-6 fw-bold mb-2">
                     {game.title}
                 </Card.Title>
