@@ -7,6 +7,8 @@ const VideoGames = () => {
     const popularGames = games.toSorted((a, b) => b.downloads - a.downloads);
     const bestRanked = games.toSorted((a, b) => b.rating - a.rating);
     const switchGames = games.filter((item) => item.platforms.find((p) => p.toLowerCase() === "switch"));
+    const multiplayerGames = games.filter((item) => item.tags.find((p) => p.toLowerCase() === "multiplayer"));
+
     return (
         <>
             <Section title="Juegos gratis" games={freeGames} />
@@ -14,6 +16,7 @@ const VideoGames = () => {
             <Section title="Mas populares" games={popularGames} />
             <Section title="Mejores puntuados" games={bestRanked} />
             <Section title="Para switch" games={switchGames} />
+            <Section title="Multijugador" games={multiplayerGames} />
         </>
     )
 }

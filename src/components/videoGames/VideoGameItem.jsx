@@ -44,7 +44,6 @@ const VideoGameItem = ({ game }) => {
         </div>
 
         <div className="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
-          <span className="text-muted small">Price</span>
           <span className="fs-6 fw-bold">
             {game.price === 0 ? (
               <span className="text-success fw-bold">Gratis</span>
